@@ -1,0 +1,102 @@
+[gd_scene load_steps=17 format=3 uid="uid://dse7hrktpdbhr"]
+
+[ext_resource type="Script" path="res://fases/fase_base.gd" id="1_g1f34"]
+[ext_resource type="Texture2D" uid="uid://daakfk73rr43a" path="res://assets/cenario.png" id="2_1mawy"]
+[ext_resource type="PackedScene" uid="uid://cq0cli13pw0eq" path="res://entidades/elevador.tscn" id="3_e14lu"]
+[ext_resource type="Texture2D" uid="uid://bupipbb23jlmd" path="res://assets/porta1.png" id="4_edfpl"]
+[ext_resource type="PackedScene" uid="uid://c13fuhmcelawj" path="res://entidades/alvo.tscn" id="5_50rwu"]
+[ext_resource type="SpriteFrames" uid="uid://rrp0vagdrmpa" path="res://sprites/alvo1.tres" id="6_24kxt"]
+[ext_resource type="PackedScene" uid="uid://blovb8itjp8ko" path="res://entidades/jogador.tscn" id="7_tdmsf"]
+[ext_resource type="SpriteFrames" uid="uid://bspcf8loyet6o" path="res://sprites/alvo3.tres" id="7_v8rcm"]
+[ext_resource type="SpriteFrames" uid="uid://bv54bradgtgu7" path="res://sprites/alvo4.tres" id="8_21ocx"]
+[ext_resource type="SpriteFrames" uid="uid://dlpsby52nt83p" path="res://sprites/alvo2.tres" id="9_5k07b"]
+[ext_resource type="PackedScene" uid="uid://bsbasd3piro6o" path="res://entidades/esconderijo.tscn" id="9_m83qs"]
+[ext_resource type="Texture2D" uid="uid://cy1sn5krymokc" path="res://assets/movel2.png" id="10_p8tf1"]
+[ext_resource type="PackedScene" uid="uid://bx8b8b3oh2c73" path="res://ui/hud.tscn" id="11_5y50n"]
+[ext_resource type="PackedScene" uid="uid://bi2oabv354ekk" path="res://entidades/armario.tscn" id="12_58wx1"]
+[ext_resource type="Texture2D" uid="uid://dp21ereq8u0ex" path="res://assets/tanque.png" id="15_ijqb6"]
+[ext_resource type="AudioStream" uid="uid://6v20hb2fdftu" path="res://audios/movendo_armario.wav" id="16_mhx80"]
+
+[node name="Fase4" type="Node2D"]
+script = ExtResource("1_g1f34")
+titulo_fase = "FASE 4"
+numero_fase = 4
+largura_mapa = 3000.0
+distancia_visao = 400.0
+suspeita_sobe = 50.0
+suspeita_desce = 18.0
+exige_checar_elevador = true
+
+[node name="Cenario" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_1mawy")
+centered = false
+region_enabled = true
+
+[node name="Elevador" parent="." instance=ExtResource("3_e14lu")]
+position = Vector2(2820, 495)
+textura_elevador = ExtResource("4_edfpl")
+proxima_fase = "res://fases/fase_5.tscn"
+
+[node name="AlvoPreto" parent="." instance=ExtResource("5_50rwu")]
+position = Vector2(1050, 495)
+animacoes_alvo = ExtResource("6_24kxt")
+e_alvo_correto = false
+nome_disfarce = "Tripulante Cinza"
+raio_patrulha = 550.0
+velocidade = 160.0
+tempo_patrulha = 5.0
+tempo_distraido = 1.9
+
+[node name="AlvoAzul" parent="." instance=ExtResource("5_50rwu")]
+position = Vector2(1650, 495)
+animacoes_alvo = ExtResource("7_v8rcm")
+e_alvo_correto = false
+nome_disfarce = "Tripulante Azul"
+raio_patrulha = 550.0
+velocidade = 145.0
+tempo_patrulha = 4.6
+tempo_distraido = 1.8
+
+[node name="AlvoBranco" parent="." instance=ExtResource("5_50rwu")]
+position = Vector2(1950, 495)
+animacoes_alvo = ExtResource("8_21ocx")
+nome_disfarce = "Tripulante Branco"
+raio_patrulha = 450.0
+velocidade = 135.0
+tempo_patrulha = 5.2
+tempo_distraido = 4.2
+
+[node name="AlvoVermelho" parent="." instance=ExtResource("5_50rwu")]
+position = Vector2(2150, 495)
+animacoes_alvo = ExtResource("9_5k07b")
+e_alvo_correto = false
+nome_disfarce = "Tripulante Vermelho"
+raio_patrulha = 290.0
+velocidade = 165.0
+tempo_patrulha = 4.8
+tempo_distraido = 6.0
+
+[node name="Jogador" parent="." instance=ExtResource("7_tdmsf")]
+position = Vector2(150, 495)
+
+[node name="Camera2D" type="Camera2D" parent="Jogador"]
+limit_left = 0
+limit_top = 0
+limit_right = 2400
+limit_bottom = 540
+
+[node name="Esconderijo1" parent="." instance=ExtResource("9_m83qs")]
+position = Vector2(1450, 495)
+textura_movel = ExtResource("10_p8tf1")
+
+[node name="HUD" parent="." instance=ExtResource("11_5y50n")]
+
+[node name="Armario" parent="." instance=ExtResource("12_58wx1")]
+position = Vector2(2580, 495)
+textura_armario = ExtResource("15_ijqb6")
+som_quebrar = ExtResource("16_mhx80")
+altura = 225.0
+deslocamento_y = 10.0
+saturacao = 0.9
+bloqueia_elevador = true

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bi2oabv354ekk"]
+
+[ext_resource type="Script" path="res://entidades/armario.gd" id="1_x1bg1"]
+[ext_resource type="Texture2D" uid="uid://bupipbb23jlmd" path="res://assets/porta1.png" id="2_olwmb"]
+
+[node name="Armario" type="Node2D"]
+script = ExtResource("1_x1bg1")
+
+[node name="SpriteArmario" type="Sprite2D" parent="."]
+texture = ExtResource("2_olwmb")

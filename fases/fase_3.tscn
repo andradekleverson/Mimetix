@@ -1,0 +1,98 @@
+[gd_scene load_steps=14 format=3 uid="uid://b6vdh60kqtibe"]
+
+[ext_resource type="Script" path="res://fases/fase_base.gd" id="1_8ohan"]
+[ext_resource type="Texture2D" uid="uid://daakfk73rr43a" path="res://assets/cenario.png" id="2_i7gfi"]
+[ext_resource type="PackedScene" uid="uid://cq0cli13pw0eq" path="res://entidades/elevador.tscn" id="3_negqw"]
+[ext_resource type="Texture2D" uid="uid://bupipbb23jlmd" path="res://assets/porta1.png" id="4_pku25"]
+[ext_resource type="PackedScene" uid="uid://c13fuhmcelawj" path="res://entidades/alvo.tscn" id="5_nqbkb"]
+[ext_resource type="SpriteFrames" uid="uid://bspcf8loyet6o" path="res://sprites/alvo3.tres" id="6_cqsjp"]
+[ext_resource type="SpriteFrames" uid="uid://dlpsby52nt83p" path="res://sprites/alvo2.tres" id="7_f6t5t"]
+[ext_resource type="PackedScene" uid="uid://blovb8itjp8ko" path="res://entidades/jogador.tscn" id="7_orvnq"]
+[ext_resource type="SpriteFrames" uid="uid://bv54bradgtgu7" path="res://sprites/alvo4.tres" id="8_ewky3"]
+[ext_resource type="PackedScene" uid="uid://bsbasd3piro6o" path="res://entidades/esconderijo.tscn" id="9_b1y2j"]
+[ext_resource type="SpriteFrames" uid="uid://rrp0vagdrmpa" path="res://sprites/alvo1.tres" id="9_ln5b1"]
+[ext_resource type="Texture2D" uid="uid://cy1sn5krymokc" path="res://assets/movel2.png" id="10_prpus"]
+[ext_resource type="PackedScene" uid="uid://bx8b8b3oh2c73" path="res://ui/hud.tscn" id="11_lmnyr"]
+
+[node name="Fase3" type="Node2D"]
+script = ExtResource("1_8ohan")
+titulo_fase = "FASE 3"
+numero_fase = 3
+largura_mapa = 3600.0
+distancia_visao = 390.0
+suspeita_sobe = 105.0
+suspeita_desce = 8.0
+exige_checar_elevador = true
+
+[node name="Cenario" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_i7gfi")
+centered = false
+region_enabled = true
+
+[node name="Elevador" parent="." instance=ExtResource("3_negqw")]
+position = Vector2(3420, 495)
+textura_elevador = ExtResource("4_pku25")
+proxima_fase = "res://fases/fase_4.tscn"
+
+[node name="AlvoAzul" parent="." instance=ExtResource("5_nqbkb")]
+position = Vector2(1650, 495)
+animacoes_alvo = ExtResource("6_cqsjp")
+e_alvo_correto = false
+nome_disfarce = "Tripulante Azul"
+raio_patrulha = 750.0
+velocidade = 165.0
+tempo_patrulha = 5.2
+tempo_distraido = 1.9
+
+[node name="AlvoVermelho" parent="." instance=ExtResource("5_nqbkb")]
+position = Vector2(1650, 495)
+animacoes_alvo = ExtResource("7_f6t5t")
+e_alvo_correto = false
+nome_disfarce = "Tripulante Vermelho"
+raio_patrulha = 240.0
+velocidade = 150.0
+tempo_patrulha = 4.6
+tempo_distraido = 1.9
+
+[node name="AlvoBranco" parent="." instance=ExtResource("5_nqbkb")]
+position = Vector2(2350, 495)
+animacoes_alvo = ExtResource("8_ewky3")
+nome_disfarce = "Tripulante Branco"
+raio_patrulha = 240.0
+velocidade = 155.0
+tempo_patrulha = 4.8
+tempo_distraido = 1.8
+
+[node name="AlvoPreto" parent="." instance=ExtResource("5_nqbkb")]
+position = Vector2(2800, 495)
+animacoes_alvo = ExtResource("9_ln5b1")
+e_alvo_correto = false
+nome_disfarce = "Tripulante Cinza"
+raio_patrulha = 180.0
+velocidade = 150.0
+tempo_patrulha = 4.8
+tempo_distraido = 5.0
+
+[node name="Jogador" parent="." instance=ExtResource("7_orvnq")]
+position = Vector2(150, 495)
+
+[node name="Camera2D" type="Camera2D" parent="Jogador"]
+limit_left = 0
+limit_top = 0
+limit_right = 2400
+limit_bottom = 540
+
+[node name="Esconderijo1" parent="." instance=ExtResource("9_b1y2j")]
+position = Vector2(950, 495)
+textura_movel = ExtResource("10_prpus")
+
+[node name="Esconderijo2" parent="." instance=ExtResource("9_b1y2j")]
+position = Vector2(1650, 495)
+textura_movel = ExtResource("10_prpus")
+
+[node name="Esconderijo3" parent="." instance=ExtResource("9_b1y2j")]
+position = Vector2(2350, 495)
+textura_movel = ExtResource("10_prpus")
+
+[node name="HUD" parent="." instance=ExtResource("11_lmnyr")]

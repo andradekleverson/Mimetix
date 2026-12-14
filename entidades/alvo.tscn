@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://c13fuhmcelawj"]
+
+[ext_resource type="Script" path="res://entidades/alvo.gd" id="1_y851k"]
+[ext_resource type="SpriteFrames" uid="uid://bv54bradgtgu7" path="res://sprites/alvo4.tres" id="2_lx8f0"]
+
+[node name="Alvo" type="Node2D"]
+script = ExtResource("1_y851k")
+raio_patrulha = 100.0
+
+[node name="SpriteAlvo" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 0)
+sprite_frames = ExtResource("2_lx8f0")
+animation = &"walking"
+
+[node name="LblDistraido" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = ". . ."
+metadata/_edit_use_anchors_ = true

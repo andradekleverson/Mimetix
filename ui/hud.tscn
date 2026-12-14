@@ -1,0 +1,61 @@
+[gd_scene load_steps=3 format=3 uid="uid://bx8b8b3oh2c73"]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_60q4a"]
+[ext_resource type="PackedScene" uid="uid://0r4dsyvlj3x4" path="res://ui/pausa.tscn" id="1_q1rti"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_60q4a")
+
+[node name="MargemTopo" type="MarginContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+
+[node name="InfoTopo" type="VBoxContainer" parent="MargemTopo"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LblFase" type="Label" parent="MargemTopo/InfoTopo"]
+layout_mode = 2
+text = "FASE 1"
+
+[node name="LblForma" type="Label" parent="MargemTopo/InfoTopo"]
+layout_mode = 2
+text = "Forma: Alien."
+
+[node name="LinhaSuspeita" type="HBoxContainer" parent="MargemTopo/InfoTopo"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LblSuspeita" type="Label" parent="MargemTopo/InfoTopo/LinhaSuspeita"]
+layout_mode = 2
+text = "BARRA DE SUSPEITA:"
+
+[node name="BarraSuspeita" type="ProgressBar" parent="MargemTopo/InfoTopo/LinhaSuspeita"]
+custom_minimum_size = Vector2(160, 24)
+layout_mode = 2
+
+[node name="LblCopiar" type="Label" parent="MargemTopo/InfoTopo"]
+layout_mode = 2
+text = "[E] : COPIAR APARÊNCIA"
+
+[node name="LblPausar" type="Label" parent="MargemTopo/InfoTopo"]
+layout_mode = 2
+text = "[ESC]: PAUSAR JOGO"
+
+[node name="LblAviso" type="Label" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -66.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Testando os avisos"
+horizontal_alignment = 1
+
+[node name="Pausa" parent="." instance=ExtResource("1_q1rti")]

@@ -1,0 +1,24 @@
+[gd_scene load_steps=9 format=3 uid="uid://rtfmrma500q8"]
+
+[ext_resource type="Script" path="res://global/audio.gd" id="1_7qi0h"]
+[ext_resource type="AudioStream" uid="uid://ctte8j8qgq4wd" path="res://audios/fases.mp3" id="2_fbjs6"]
+[ext_resource type="AudioStream" uid="uid://b5js0cw2xm42j" path="res://audios/fase_final.mp3" id="3_2nak8"]
+[ext_resource type="AudioStream" uid="uid://ba5sn4jb8m1j5" path="res://audios/button2.ogg" id="4_bs2cl"]
+[ext_resource type="AudioStream" uid="uid://bpw8t848t0mjm" path="res://audios/transformacao.mp3" id="5_q6rep"]
+[ext_resource type="AudioStream" uid="uid://6v20hb2fdftu" path="res://audios/movendo_armario.wav" id="6_wuh41"]
+[ext_resource type="AudioStream" uid="uid://cdghehcbkuhs2" path="res://audios/derrota.mp3" id="7_ru6ni"]
+[ext_resource type="AudioStream" uid="uid://mwt1217x2rm" path="res://audios/vitoria.mp3" id="8_f2ml4"]
+
+[node name="Audio" type="Node"]
+script = ExtResource("1_7qi0h")
+musica_fases = ExtResource("2_fbjs6")
+musica_fase_final = ExtResource("3_2nak8")
+sfx_botao = ExtResource("4_bs2cl")
+sfx_copiar = ExtResource("5_q6rep")
+sfx_armario = ExtResource("6_wuh41")
+sfx_derrota = ExtResource("7_ru6ni")
+sfx_vitoria = ExtResource("8_f2ml4")
+
+[node name="Musica" type="AudioStreamPlayer" parent="."]
+
+[node name="Efeito" type="AudioStreamPlayer" parent="."]

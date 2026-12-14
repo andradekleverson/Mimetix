@@ -1,0 +1,129 @@
+[gd_scene load_steps=14 format=3 uid="uid://d1oon360gwag4"]
+
+[ext_resource type="Script" path="res://fases/fase_base.gd" id="1_qmthl"]
+[ext_resource type="PackedScene" uid="uid://b4i7xawkeqfar" path="res://entidades/alvo_boss.tscn" id="2_3u1uj"]
+[ext_resource type="Texture2D" uid="uid://daakfk73rr43a" path="res://assets/cenario.png" id="2_afi0b"]
+[ext_resource type="PackedScene" uid="uid://cq0cli13pw0eq" path="res://entidades/elevador.tscn" id="3_8fjof"]
+[ext_resource type="Texture2D" uid="uid://bupipbb23jlmd" path="res://assets/porta1.png" id="4_1yptw"]
+[ext_resource type="PackedScene" uid="uid://blovb8itjp8ko" path="res://entidades/jogador.tscn" id="7_tnmdq"]
+[ext_resource type="PackedScene" uid="uid://bsbasd3piro6o" path="res://entidades/esconderijo.tscn" id="9_67u5k"]
+[ext_resource type="Texture2D" uid="uid://cy1sn5krymokc" path="res://assets/movel2.png" id="10_n0ym7"]
+[ext_resource type="PackedScene" uid="uid://bx8b8b3oh2c73" path="res://ui/hud.tscn" id="11_oetcs"]
+[ext_resource type="Texture2D" uid="uid://dp21ereq8u0ex" path="res://assets/tanque.png" id="11_v6aop"]
+[ext_resource type="AudioStream" uid="uid://6v20hb2fdftu" path="res://audios/movendo_armario.wav" id="12_1nwsa"]
+[ext_resource type="PackedScene" uid="uid://bi2oabv354ekk" path="res://entidades/armario.tscn" id="12_ow7eb"]
+[ext_resource type="Script" path="res://fases/cutscene_ui.gd" id="12_v18ts"]
+
+[node name="Fase5" type="Node2D"]
+script = ExtResource("1_qmthl")
+titulo_fase = "FASE 5"
+numero_fase = 5
+largura_mapa = 2800.0
+
+[node name="Cenario" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_afi0b")
+centered = false
+region_enabled = true
+
+[node name="AlvoBoss" parent="." instance=ExtResource("2_3u1uj")]
+position = Vector2(1500, 495)
+nome_disfarce = "Cientista"
+
+[node name="Elevador" parent="." instance=ExtResource("3_8fjof")]
+position = Vector2(2650, 495)
+textura_elevador = ExtResource("4_1yptw")
+
+[node name="Jogador" parent="." instance=ExtResource("7_tnmdq")]
+position = Vector2(120, 495)
+
+[node name="Camera2D" type="Camera2D" parent="Jogador"]
+limit_left = 0
+limit_top = 0
+limit_right = 2400
+limit_bottom = 540
+
+[node name="Esconderijo" parent="." instance=ExtResource("9_67u5k")]
+position = Vector2(500, 495)
+textura_movel = ExtResource("10_n0ym7")
+
+[node name="HUD" parent="." instance=ExtResource("11_oetcs")]
+
+[node name="Armario1" parent="." instance=ExtResource("12_ow7eb")]
+position = Vector2(850, 495)
+textura_armario = ExtResource("11_v6aop")
+som_quebrar = ExtResource("12_1nwsa")
+altura = 225.0
+deslocamento_y = 10.0
+saturacao = 0.9
+
+[node name="Armario2" parent="." instance=ExtResource("12_ow7eb")]
+position = Vector2(1300, 495)
+textura_armario = ExtResource("11_v6aop")
+som_quebrar = ExtResource("12_1nwsa")
+altura = 225.0
+deslocamento_y = 10.0
+saturacao = 0.9
+
+[node name="Armario3" parent="." instance=ExtResource("12_ow7eb")]
+position = Vector2(1750, 495)
+textura_armario = ExtResource("11_v6aop")
+som_quebrar = ExtResource("12_1nwsa")
+altura = 225.0
+deslocamento_y = 10.0
+saturacao = 0.9
+
+[node name="Armario4" parent="." instance=ExtResource("12_ow7eb")]
+position = Vector2(2200, 495)
+textura_armario = ExtResource("11_v6aop")
+som_quebrar = ExtResource("12_1nwsa")
+altura = 225.0
+deslocamento_y = 10.0
+saturacao = 0.9
+
+[node name="CutsceneUI" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 5
+script = ExtResource("12_v18ts")
+
+[node name="CaixaDialogo" type="Panel" parent="CutsceneUI"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -150.0
+offset_right = -40.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="LabelFala" type="Label" parent="CutsceneUI/CaixaDialogo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+
+[node name="LabelDica" type="Label" parent="CutsceneUI/CaixaDialogo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = -16.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.470076, 0.470076, 0.470076, 1)
+theme_override_font_sizes/font_size = 14
+text = "Clique ou aperte qualquer tecla..."
+horizontal_alignment = 2

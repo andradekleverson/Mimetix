@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://cq0cli13pw0eq"]
+
+[ext_resource type="Script" path="res://entidades/elevador.gd" id="1_20p5e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gktuj"]
+size = Vector2(140, 240)
+
+[node name="Elevador" type="Area2D"]
+script = ExtResource("1_20p5e")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(70, -120)
+shape = SubResource("RectangleShape2D_gktuj")
+
+[node name="LblSaida" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "SAÍDA"

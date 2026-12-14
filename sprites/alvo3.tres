@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3 uid="uid://bspcf8loyet6o"]
+
+[ext_resource type="Texture2D" uid="uid://cykneueob4any" path="res://assets/sprites/alvo3/soneca/sonecaAzul_1.png" id="1_tha4j"]
+[ext_resource type="Texture2D" uid="uid://2rpf1hc4vx2h" path="res://assets/sprites/alvo3/soneca/sonecaAzul_2.png" id="2_35bm6"]
+[ext_resource type="Texture2D" uid="uid://cj8n1gsagerp1" path="res://assets/sprites/alvo3/soneca/sonecaAzul_3.png" id="3_ii77w"]
+[ext_resource type="Texture2D" uid="uid://c4b4rngoftdgn" path="res://assets/sprites/alvo3/walking/walkingAzul_1.png" id="4_5mint"]
+[ext_resource type="Texture2D" uid="uid://bhaoxvi3usuqj" path="res://assets/sprites/alvo3/walking/walkingAzul_2.png" id="5_8kfxf"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.3,
+"texture": ExtResource("1_tha4j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_35bm6")
+}, {
+"duration": 6.0,
+"texture": ExtResource("3_ii77w")
+}],
+"loop": true,
+"name": &"soneca",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_5mint")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8kfxf")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 3.0
+}]
